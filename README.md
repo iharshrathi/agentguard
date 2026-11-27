@@ -5,7 +5,7 @@ LangGraph graph, a plain Python function) in a runtime that enforces limits, per
 retries, timeouts, circuit breakers, checkpoints and full tracing, and then lets you *measure* how
 reliable the agent really is.
 
-[![CI](https://github.com/YOUR-USER/agentguard/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/iharshrathi/agentguard/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 
 > **New to agent harnesses?** Read [What is a harness?](#what-is-a-harness) first, then run
 > [the 60-second quickstart](#quickstart). Everything runs offline with simulated models, no API key needed.
@@ -47,7 +47,7 @@ produced the decision.
 Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/YOUR-USER/agentguard.git && cd agentguard
+git clone https://github.com/iharshrathi/agentguard.git && cd agentguard
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
