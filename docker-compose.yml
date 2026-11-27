@@ -1,0 +1,56 @@
+# Full stack: API + dashboard, PostgreSQL, Redis.   Start with:  docker compose up --build
+# Open http://localhost:8000
+#
+# SECURITY NOTE: the `run_python` tool starts a Docker container per call. That needs access to the
+# Docker daemon, and this file deliberately does NOT mount /var/run/docker.sock into the app
+# (anyone who controls that socket controls the host). Without it, run_python reports that the
+# sandbox is unavailable. See README "Docker sandbox" for safer ways to enable it.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: agentguard
+      POSTGRES_PASSWORD: agentguard   # change for anything but local development
+      POSTGRES_DB: agentguard
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentguard"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      AGENTGUARD_DATABASE_URL: postgresql+psycopg://agentguard:agentguard@db:5432/agentguard
+      AGENTGUARD_REDIS_URL: redis://redis:6379/0
+      AGENTGUARD_API_KEYS: ${AGENTGUARD_API_KEYS:-}          # e.g. "s3cret:admin,viewer-key:viewer"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AGENTGUARD_OTLP_ENDPOINT: ${AGENTGUARD_OTLP_ENDPOINT:-}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-https://cloud.langfuse.com}
+      AGENTGUARD_CORS_ORIGINS: ""
+    volumes:
+      - workspace:/app/workspace
+
+volumes:
+  pgdata:
+  workspace:

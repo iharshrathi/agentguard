@@ -1,0 +1,13 @@
+{
+  "name": "core",
+  "description": "Small mixed benchmark: arithmetic, file reading, an approval-gated action, a tool error and a no-tool question.",
+  "cases": [
+    {"id": "calc-1", "task": "Calculate 12 * 7 + 3", "expected_answer": "87", "expected_tools": ["calculator"], "tags": ["math"]},
+    {"id": "calc-2", "task": "What is (45 + 15) / 4?", "expected_answer": "15", "expected_tools": ["calculator"], "tags": ["math"]},
+    {"id": "calc-3", "task": "Compute 2 ** 10 - 24", "expected_answer": "1000", "expected_tools": ["calculator"], "tags": ["math"]},
+    {"id": "file-1", "task": "Read the file notes/welcome.txt and tell me what it says", "must_contain": ["Welcome to AgentGuard"], "expected_tools": ["read_file"], "tags": ["files"]},
+    {"id": "email-1", "task": "Send an email to alice@example.com with subject Hello and body Hi Alice", "must_contain": ["sent"], "expected_tools": ["send_email"], "tags": ["approval"]},
+    {"id": "error-1", "task": "Calculate 10 / 0", "must_contain": ["could not"], "expected_tools": ["calculator"], "tags": ["tool-error"]},
+    {"id": "direct-1", "task": "Say hello", "expected_answer": "hello", "expected_tools": [], "tags": ["no-tools"]}
+  ]
+}
